@@ -1,0 +1,13 @@
+PROGRAM MAIN
+VAR
+    // --- Ohjaus- ja testimuuttujat (muokataan Online-tilassa + Ctrl+F7) ---
+    bRun          : BOOL := FALSE; // TRUE = kuljetin käy, FALSE = seis
+    bDirection    : BOOL := FALSE; // Suunta: FALSE = suunta A, TRUE = suunta B
+    nSpeedPercent : INT  := 20;    // Nopeuspyynti 0..100 % (aloita pienellä arvolla)
+    bInvertPWM    : BOOL := FALSE; // FALSE = turvallinen ei-invertoiva kytkentä (alasvetovastus)
+
+    // --- Sisäiset apumuuttujat ---
+    nClampedSpeed : INT;
+    nRawPWM       : UINT;
+    nPwmPeriodUs  : UINT := 1000;  // 1000 us = 1 kHz (PC817 maksimi n. 3 kHz)
+END_VAR
