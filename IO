@@ -7,4 +7,9 @@ VAR_GLOBAL
     nOut_PWM    AT %Q* : UINT;   // Linkitetään -> Term 2 (KL2512) -> Channel 1 -> Data Out
     bOut_DIR    AT %Q* : BOOL;   // Linkitetään -> Term 3 (KL2134) -> Channel 1 -> Output
 	nOut_PWM_Period AT %Q* : UINT;
+	
+	// Sensor Variables
+	SensorI		AT %I* : BOOL;
+	SensorO		AT %I* : BOOL;
+	
 END_VAR
