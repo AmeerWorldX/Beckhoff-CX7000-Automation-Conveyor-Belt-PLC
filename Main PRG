@@ -1,0 +1,30 @@
+// 0. Asetetaan CX7000:n PWM-jaksonaika (1000 us = 1 kHz)
+IO.nOut_PWM_Period := nPwmPeriodUs;
+
+// 1. Rajataan nopeuspyynti turvallisesti välille 0..100 %
+IF nSpeedPercent < 0 THEN
+    nClampedSpeed := 0;
+ELSIF nSpeedPercent > 100 THEN
+    nClampedSpeed := 100;
+ELSE
+    nClampedSpeed := nSpeedPercent;
+END_IF
+
+// 2. Skaalataan 0..100 % -> CX7000:n 16-bittiselle PWM-alueelle 0..65535
+IF bRun THEN
+    nRawPWM := REAL_TO_UINT((INT_TO_REAL(nClampedSpeed) / 100.0) * 65535.0);
+ELSE
+    nRawPWM := 0;
+END_IF
+
+// 3. Käännetään signaali optoerottimen ja 5 V ylösvetovastuksen takia:
+//    - Seis (nRawPWM = 0)      -> nOut_PWM = 65535 -> 0,0 V MD13S PWM-nastassa (0 % teho)
+//    - Täysi (nRawPWM = 65535) -> nOut_PWM = 0     -> +5,0 V MD13S PWM-nastassa (100 % teho)
+IF bInvertPWM THEN
+    IO.nOut_PWM := 65535 - nRawPWM;
+ELSE
+    IO.nOut_PWM := nRawPWM;
+END_IF
+
+// 4. Suuntasignaali CX7000:n lähdölle O1
+IO.bOut_DIR := bDirection;
