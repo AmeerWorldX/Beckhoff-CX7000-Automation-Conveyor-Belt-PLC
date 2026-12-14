@@ -28,3 +28,31 @@ END_IF
 
 // 4. Suuntasignaali CX7000:n lähdölle O1
 IO.bOut_DIR := bDirection;
+
+CASE I OF
+
+    0:  // STOPPED
+        bRun := FALSE;
+        Text := 'Stopped';
+
+        IF IO.SensorI THEN
+            I := 10;
+        END_IF;
+
+    10: // RUNNING
+
+        IF IO.SensorO THEN
+            I := 0;
+            bRun := FALSE;
+            Text := 'Stopped';
+        ELSE
+            bRun := TRUE;
+            Text := 'Running';
+        END_IF;
+
+ELSE
+    I := 0;
+    bRun := FALSE;
+    Text := 'Stopped';
+
+END_CASE;
