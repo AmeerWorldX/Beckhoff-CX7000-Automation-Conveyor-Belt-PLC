@@ -10,4 +10,8 @@ VAR
     nClampedSpeed : INT;
     nRawPWM       : UINT;
     nPwmPeriodUs  : UINT := 1000;  // 1000 us = 1 kHz (PC817 maksimi n. 3 kHz)
+	label		  : INT;
+	
+	Text		  : STRING;
+	I			  : INT;
 END_VAR
