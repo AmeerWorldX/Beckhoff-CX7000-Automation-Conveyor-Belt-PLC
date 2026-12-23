@@ -10,10 +10,10 @@ Structured Text (ST) PLC program for automating a conveyor belt with a Beckhoff 
 
 ## Hardware & Mechanical Setup
 - **Controller & Driver:** Beckhoff CX7000 PLC and MD13S motor driver (with optocoupler and 5 V pull-up interface).
-- **Sensors:** Two digital (`BOOL`) sensors control the start/stop cycle:
-  - `SensorI` (start / entry sensor) – *[sensor model/type]*
-  - `SensorO` (stop / exit sensor) – *[sensor model/type]*
-- **3D-Printed Holder:** Custom 3D-printed holder design for the conveyor belt.
+- **Sensors:** Two **Pepperl+Fuchs** M18 photoelectric sensors (`Part No. 82414`, model `...-18GM70-E...`) with fixed cables, `SENS.` adjustment trimmer, and `OUTPUT` LED:
+  - `SensorI` – start / entry sensor
+  - `SensorO` – stop / exit sensor
+- **3D-Printed Holder:** Custom 3D-printed mounting bracket bolted to the conveyor frame to hold the sensors in place.
 
 ## I/O Overview (`IO`)
 - `inputToggle` (`%I* BOOL`) – Box 2 (`BK1250`) `WcState -> InputToggle`
