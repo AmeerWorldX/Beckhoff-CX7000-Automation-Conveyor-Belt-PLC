@@ -1,4 +1,4 @@
-# CX700-Automation-Belt-PLC
+# CX7000-Automation-Belt-PLC
 
 Structured Text (ST) PLC program for automating a conveyor belt with a Beckhoff CX7000 controller and an MD13S motor driver.
 
